@@ -11,6 +11,10 @@ import static com.codeborne.selenide.Selenide.$;
 public class AuthorizedUserComponents {
     WebElementCondition[] valid = {enabled, visible, clickable};
 
+    public void clickOnUserAccountLink(){
+        $(UserProfileSelectors.HEADERS_ACCOUNT_LINK_SELECTOR).click();
+    }
+
     public void verifyProfileLinkContainsEmail(String email) {
         $(Selectors.byLinkText(email)).shouldBe(valid).shouldHave(text(email));
     }

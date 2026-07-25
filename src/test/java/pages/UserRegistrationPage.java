@@ -53,7 +53,6 @@ public class UserRegistrationPage  {
     final SelenideElement resultMessage = $(".page-body > .result");
     final SelenideElement registerCompleteMessage = $(withText(REGISTER_COMPLETED_TEXT));
     final SelenideElement continueButton = $(Selectors.byValue("Continue"));
-    final SelenideElement headersAccountLink = $(".header-links .account");
 
     final SelenideElement firstNameErrorLabel = $("span[for = 'FirstName']");
     final SelenideElement lastNameErrorLabel = $("span[for='LastName']");
@@ -149,7 +148,7 @@ public class UserRegistrationPage  {
     }
 
     public UserRegistrationPage clickAccountLink() {
-        headersAccountLink.click();
+        authorizationUIChecks.clickOnUserAccountLink();
         return this;
     }
 
