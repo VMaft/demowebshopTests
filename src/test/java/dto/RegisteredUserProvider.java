@@ -15,35 +15,30 @@ public class RegisteredUserProvider {
     private final Registration registration = new Registration();
     private final RegistrationResponseHandler registrationHandler = new RegistrationResponseHandler(registration);
 
-    public User getUser() {
-        // Генерируем пользователя со случайными данными
-        User randomUser = RandomUserProvider.getRandomUser();
+    public RegisteredUser getRegisterRandomUser(){
+        return registerUser(RandomUserProvider.getRandomUser());
+    }
 
+
+    public RegisteredUser registerUser(User user) {
         // Отправляем POST-запрос на создание пользователя
-        Response postResponse = registration.sendRegisterUserRequest(randomUser);
+        Response postResponse = registration.sendRegisterUserRequest(user);
 
         // Валидируем ответ POST-запроса и возвращаем респонс редиректа с результатом регистрации
         Response redirectedResponse = registrationHandler.handleRegistrationResponse(postResponse);
 
         String registrationResultMessage = registrationHandler.getRegistrationResultMessage(redirectedResponse);
         assertThat(registrationHandler.isRegistrationSuccessful(redirectedResponse)).isTrue();
-        log.info("Пользователь успешно зарегистрирован. UserData: {}", randomUser);
+        log.info("Пользователь успешно зарегистрирован. UserData: {}", user);
 
         return RegisteredUser.Builder.with()
-                .firstName(randomUser.getFirstName())
-                .lastName(randomUser.getLastName())
-                .email(randomUser.getEmail())
-                .password(randomUser.getPassword())
+                .firstName(user.getFirstName())
+                .lastName(user.getLastName())
+                .email(user.getEmail())
+                .password(user.getPassword())
                 .cookies(redirectedResponse.getCookies())
                 .headers(redirectedResponse.getHeaders())
                 .registrationResult(registrationResultMessage)
                 .build();
     }
-
-//
-//    @Test
-//    void sniffing() {
-//        User registeredUser = RegisteredUserProvider.getUser();
-//        System.out.println(registeredUser);
-//    }
 }

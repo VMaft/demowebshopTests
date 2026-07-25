@@ -8,7 +8,7 @@ public enum ValidationErrors {
     PASSWORD_REQUIRED ("Password is required."),
     SHORT_PASSWORDS ("The password should have at least 6 characters."),
     PASSWORDS_MATCHING_ERROR ("The password and confirmation password do not match."),
-    EMAIL_SPECIFIED_ERROR("The specified email already exists");
+    EMAIL_SPECIFIED_ERROR(RegistrationMessages.EMAIL_ALREADY_EXIST.message);
 
     private final String messageText;
 
