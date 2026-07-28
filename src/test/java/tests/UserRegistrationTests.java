@@ -66,7 +66,7 @@ public class UserRegistrationTests extends BaseTest {
         });
     }
 
-    @MethodSource("tests.data.sources.UserRegistrationTestDataProvider#invalidUserDataAndExpectedRequireMessages")
+    @MethodSource("tests.data.sources.UserAuthorizationTestsDataProvider#invalidUserRegistrationDataAndExpectedRequireMessages")
     @Tags({@Tag("UI tests"), @Tag("RegisterForm"), @Tag("Negative tests")})
     @DisplayName("Валидация полей.")
     @ParameterizedTest(name = "{index}. Пользователь {0} не может быть зарегистрирован.")

@@ -15,12 +15,7 @@ public class RegisteredUserProvider {
     private final Registration registration = new Registration();
     private final RegistrationResponseHandler registrationHandler = new RegistrationResponseHandler(registration);
 
-    public RegisteredUser getRegisterRandomUser(){
-        return registerUser(RandomUserProvider.getRandomUser());
-    }
-
-
-    public RegisteredUser registerUser(User user) {
+    private RegisteredUser.Builder registerUser(User user) {
         // Отправляем POST-запрос на создание пользователя
         Response postResponse = registration.sendRegisterUserRequest(user);
 
@@ -38,7 +33,15 @@ public class RegisteredUserProvider {
                 .password(user.getPassword())
                 .cookies(redirectedResponse.getCookies())
                 .headers(redirectedResponse.getHeaders())
-                .registrationResult(registrationResultMessage)
-                .build();
+                .registrationResult(registrationResultMessage);
+    }
+
+    public RegisteredUser getRegisterRandomUser() {
+        return registerUser(RandomUserProvider.getRandomUser()).build();
+    }
+
+
+    public RegisteredUser getRegisterUser(User user){
+        return registerUser(user).build();
     }
 }

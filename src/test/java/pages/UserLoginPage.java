@@ -3,8 +3,6 @@ package pages;
 import com.codeborne.selenide.*;
 import config.DemoWebShopConfiguration;
 import dto.users.User;
-import org.assertj.core.api.Assertions;
-import org.junit.jupiter.api.Test;
 import pages.components.AuthorizedUserComponents;
 import pages.components.UserProfileSelectors;
 
@@ -29,7 +27,10 @@ public class UserLoginPage extends AuthorizedUserComponents {
     final String REGISTER_BLOCK_SELECTOR = ".new-wrapper.register-block";
     final String LOGIN_BLOCK_SELECTOR = ".returning-wrapper";
     final String CHECKBOX_AREA_SELECTOR = ".inputs.reversed";
+    final String AUTHORIZATION_ERROR_MESSAGE_SELECTOR = ".validation-summary-errors";
+
     final String CHECKBOX_LABEL_EXPECTED_TEXT = "Remember me?";
+
 
     final String WELCOME_TOPIC_ELEMENTS_SELECTOR = ".topic-html-content-title h2, .topic-html-content-body p";
 
@@ -117,7 +118,7 @@ public class UserLoginPage extends AuthorizedUserComponents {
         return this;
     }
 
-    public UserLoginPage loginWithUser(User user) {
+    public UserLoginPage loginWithUserData(User user) {
         setUserEmailAndPassword(user);
         clickLoginButton();
         return this;
@@ -144,6 +145,11 @@ public class UserLoginPage extends AuthorizedUserComponents {
 
     public UserLoginPage verifyUserProfileContainsUserData(User user) {
         authorizationUIChecks.verifyProfileFieldsContainsUserData(user);
+        return this;
+    }
+
+    public UserLoginPage shouldContainErrorText(String errorText){
+        $(AUTHORIZATION_ERROR_MESSAGE_SELECTOR).shouldHave(text(errorText));
         return this;
     }
 }
