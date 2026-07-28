@@ -82,13 +82,20 @@ public class Attachments {
             Allure.parameter("Gender", user.getGender());
             Allure.parameter("Password", user.getPassword());
         });
-        log.info("Test Data:{\n\t{}\n}", user);
+        log.info("Test User Data:{\n\t{}\n}", user);
     }
 
     public static void attachRequiredFieldsTestsParameters(String caseName, String expectedMessageText, User userData){
         Allure.parameter("Данные пользователя", userData);
         Allure.parameter("Ожидаемое сообщение", expectedMessageText);
         Allure.parameter("Кейс", caseName);
+    }
+
+    public static void attachLoginNegativeTestsParameters(String caseName, String email, String password, String expectedMessageText){
+        Allure.parameter("Кейс", caseName);
+        Allure.parameter("Логин", email);
+        Allure.parameter("Пароль", password);
+        Allure.parameter("Ожидаемая ошибка:", expectedMessageText);
     }
 
     /**

@@ -47,7 +47,7 @@ public class UserRegistrationTests extends BaseTest {
         });
         step("Переходим в профиль пользователя по ссылке", page::clickAccountLink);
         step("Проверяем что в профиле пользователя отображаются валидные данные", () -> {
-            page.verifyUserProfileContainsValidUserData(user);
+            page.verifyUserProfileContainsUserData(user);
         });
     }
 
@@ -66,7 +66,7 @@ public class UserRegistrationTests extends BaseTest {
         });
     }
 
-    @MethodSource("tests.data.sources.UserRegistrationTestDataProvider#invalidUserDataAndExpectedRequireMessages")
+    @MethodSource("tests.data.sources.UserAuthorizationTestsDataProvider#invalidUserRegistrationDataAndExpectedRequireMessages")
     @Tags({@Tag("UI tests"), @Tag("RegisterForm"), @Tag("Negative tests")})
     @DisplayName("Валидация полей.")
     @ParameterizedTest(name = "{index}. Пользователь {0} не может быть зарегистрирован.")
@@ -110,7 +110,7 @@ public class UserRegistrationTests extends BaseTest {
     @Tags({@Tag("UI tests"), @Tag("RegisterForm"), @Tag("Negative tests")})
     void userCanNotBeRegisteredWithElseEmail() {
         step("Регистрируем пользователя через API");
-        User registerdUser = new RegisteredUserProvider().getUser();
+        User registerdUser = new RegisteredUserProvider().getRegisterRandomUser();
         Allure.parameter("Email зарегистрированного пользователя: ", registerdUser.getEmail());
 
         step("Создаем нового пользователя с таким же email: " + registerdUser.getEmail());

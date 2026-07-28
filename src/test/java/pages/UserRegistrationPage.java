@@ -7,6 +7,9 @@ import org.assertj.core.api.Assertions;
 import org.openqa.selenium.Keys;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
+import pages.components.AuthorizedUserComponents;
+import pages.components.UserProfileSelectors;
+import tests.data.enums.RegistrationMessages;
 
 import java.util.List;
 import java.util.stream.Collectors;
@@ -17,8 +20,9 @@ import static com.codeborne.selenide.Selenide.*;
 import static io.qameta.allure.Allure.step;
 import static tests.data.enums.ValidationErrors.*;
 
-public class UserRegistrationPage {
+public class UserRegistrationPage  {
     private static final Logger log = LoggerFactory.getLogger(UserRegistrationPage.class);
+    AuthorizedUserComponents authorizationUIChecks = new AuthorizedUserComponents();
 
     final String ENDPOINT = "/register";
     final String VALIDATION_ERROR_CLASS = ".field-validation-error";
@@ -27,15 +31,16 @@ public class UserRegistrationPage {
             "Gender:", "First name:", "Last name:", "Email:", "Password:", "Confirm password:", "Male", "Female"
     };
 
-    final String REGISTER_COMPLETED_TEXT = "Your registration completed";
-    final String EMAIL_ALREADY_EXIST_ERROR = "The specified email already exists";
+    final String REGISTER_COMPLETED_TEXT = RegistrationMessages.REGISTRATION_SUCCESS.message;
+    final String EMAIL_ALREADY_EXIST_ERROR = RegistrationMessages.EMAIL_ALREADY_EXIST.message;
 
-    final String FIRST_NAME_SELECTOR = "#FirstName";
-    final String LAST_NAME_SELECTOR = "#LastName";
-    final String EMAIL_SELECTOR = "#Email";
-    final String PASSWORD_SELECTOR = "#Password";
-    final String MALE_GENDER_SELECTOR = "#gender-male";
-    final String FEMALE_GENDER_SELECTOR = "#gender-female";
+    final String FIRST_NAME_SELECTOR = UserProfileSelectors.FIRST_NAME_SELECTOR;
+    final String LAST_NAME_SELECTOR = UserProfileSelectors.LAST_NAME_SELECTOR;
+    final String EMAIL_SELECTOR = UserProfileSelectors.EMAIL_SELECTOR;
+    final String PASSWORD_SELECTOR = UserProfileSelectors.PASSWORD_SELECTOR;
+    final String CONFIRM_PASSWORD_SELECTOR = UserProfileSelectors.CONFIRM_PASSWORD_SELECTOR;
+    final String MALE_GENDER_SELECTOR = UserProfileSelectors.MALE_GENDER_SELECTOR;
+    final String FEMALE_GENDER_SELECTOR = UserProfileSelectors.FEMALE_GENDER_SELECTOR;
 
     final SelenideElement genderMale = $(MALE_GENDER_SELECTOR);
     final SelenideElement genderFemale = $(FEMALE_GENDER_SELECTOR);
@@ -43,12 +48,11 @@ public class UserRegistrationPage {
     final SelenideElement lastName = $(LAST_NAME_SELECTOR);
     final SelenideElement email = $(EMAIL_SELECTOR);
     final SelenideElement password = $(PASSWORD_SELECTOR);
-    final SelenideElement confirmPassword = $("#ConfirmPassword");
+    final SelenideElement confirmPassword = $(CONFIRM_PASSWORD_SELECTOR);
     final SelenideElement registerButton = $("#register-button");
     final SelenideElement resultMessage = $(".page-body > .result");
     final SelenideElement registerCompleteMessage = $(withText(REGISTER_COMPLETED_TEXT));
     final SelenideElement continueButton = $(Selectors.byValue("Continue"));
-    final SelenideElement headersAccountLink = $(".header-links .account");
 
     final SelenideElement firstNameErrorLabel = $("span[for = 'FirstName']");
     final SelenideElement lastNameErrorLabel = $("span[for='LastName']");
@@ -144,7 +148,7 @@ public class UserRegistrationPage {
     }
 
     public UserRegistrationPage clickAccountLink() {
-        headersAccountLink.click();
+        authorizationUIChecks.clickOnUserAccountLink();
         return this;
     }
 
@@ -168,25 +172,6 @@ public class UserRegistrationPage {
         field.shouldHave(Condition.value(fieldValue));
     }
 
-    public UserRegistrationPage shouldContainsProfileLinkWithEmail(String email) {
-        $(Selectors.byLinkText(email)).shouldBe(valid);
-        return this;
-    }
-
-    public UserRegistrationPage verifyUserProfileContainsValidUserData(User user) {
-        if (user.getGender() != null) {
-            if (user.getGender().equals(Gender.MALE)) $(MALE_GENDER_SELECTOR).shouldBe(selected);
-            else $(FEMALE_GENDER_SELECTOR).shouldBe(selected);
-        } else {
-            $(MALE_GENDER_SELECTOR).shouldNotBe(selected);
-            $(FEMALE_GENDER_SELECTOR).shouldNotBe(selected);
-        }
-        $(FIRST_NAME_SELECTOR).shouldHave(value(user.getFirstName()));
-        $(LAST_NAME_SELECTOR).shouldHave(value(user.getLastName()));
-        $(EMAIL_SELECTOR).shouldHave(value(user.getEmail()));
-        return this;
-    }
-
     public UserRegistrationPage verifyRequiredFieldsMessagesAppear() {
         $(firstNameErrorLabel).shouldBe(visible).shouldHave(text(FIRST_NAME_REQUIRED.getMessage()));
         $(lastNameErrorLabel).shouldBe(visible).shouldHave(text(LAST_NAME_REQUIRED.getMessage()));
@@ -201,30 +186,23 @@ public class UserRegistrationPage {
         return this;
     }
 
-    public UserRegistrationPage verifyFirstAndLastNameRequireMessageAppear() {
-        $(withText(FIRST_NAME_REQUIRED.getMessage())).shouldBe(appear);
-        $(withText(LAST_NAME_REQUIRED.getMessage())).shouldBe(appear);
-        return this;
-    }
-
-    public UserRegistrationPage verifyPasswordRequiredMessageAppear() {
-        passwordErrorLabel.shouldBe(visible).shouldHave(text(PASSWORD_REQUIRED.getMessage()));
-        confirmPasswordErrorLabel.shouldBe(visible).shouldHave(text(PASSWORD_REQUIRED.getMessage()));
-        return this;
-    }
-
     public UserRegistrationPage verifyPasswordMatchingErrorMessageAppear() {
         confirmPasswordErrorLabel.shouldBe(visible).shouldHave(text(PASSWORDS_MATCHING_ERROR.getMessage()));
         return this;
     }
 
-    public UserRegistrationPage verifyEmailRequireMessageAppear() {
-        emailErrorLabel.shouldBe(visible).shouldHave(text(EMAIL_REQUIRED.getMessage()));
+    public UserRegistrationPage verifySpecifiedEmailExistErrorMessageAppear() {
+        $(withText(EMAIL_ALREADY_EXIST_ERROR)).shouldBe(appear);
         return this;
     }
 
-    public UserRegistrationPage verifySpecifiedEmailExistErrorMessageAppear() {
-        $(withText(EMAIL_ALREADY_EXIST_ERROR)).shouldBe(appear);
+    public UserRegistrationPage shouldContainsProfileLinkWithEmail(String email) {
+        authorizationUIChecks.verifyProfileLinkContainsEmail(email);
+        return this;
+    }
+
+    public UserRegistrationPage verifyUserProfileContainsUserData(User user) {
+        authorizationUIChecks.verifyProfileFieldsContainsUserData(user);
         return this;
     }
 }
