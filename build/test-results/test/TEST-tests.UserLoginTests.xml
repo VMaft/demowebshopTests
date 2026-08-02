@@ -1,0 +1,165 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="Форма авторизации" tests="7" skipped="0" failures="0" errors="0" timestamp="2026-07-28T11:36:02.592Z" hostname="VADIMIRUSHKA" time="15.777">
+  <properties>
+    <property name="name" value="beforeAll"/>
+    <property name="allure.fixture" value="prepare"/>
+    <property name="event" value="start"/>
+    <property name="uuid" value="171d5a89-b6d5-4de2-9960-25845e6403eb"/>
+    <property name="allure.fixture" value="prepare"/>
+    <property name="event" value="stop"/>
+    <property name="uuid" value="171d5a89-b6d5-4de2-9960-25845e6403eb"/>
+  </properties>
+  <testcase name="Пользователь с зарегистрированным email и некорректным паролем не может быть авторизован." classname="tests.UserLoginTests" time="2.935">
+    <properties>
+      <property name="allure.parameter" value="arg0"/>
+      <property name="value" value="с зарегистрированным email и некорректным паролем"/>
+      <property name="allure.parameter" value="arg1"/>
+      <property name="value" value="ismael_rhoda_booke@autotests.user"/>
+      <property name="allure.parameter" value="arg2"/>
+      <property name="value" value="36wS^$FWd129"/>
+      <property name="allure.parameter" value="arg3"/>
+      <property name="value" value="Login was unsuccessful. Please correct the errors and try again. The credentials provided are incorrect"/>
+      <property name="name" value="tearDown"/>
+      <property name="allure.fixture" value="tear_down"/>
+      <property name="event" value="start"/>
+      <property name="uuid" value="ea61e19d-6d4a-42ac-b2b2-b12dfc238518"/>
+      <property name="allure.fixture" value="tear_down"/>
+      <property name="event" value="stop"/>
+      <property name="uuid" value="ea61e19d-6d4a-42ac-b2b2-b12dfc238518"/>
+    </properties>
+  </testcase>
+  <testcase name="Пользователь с некорректным email и зарегистрированным паролем не может быть авторизован." classname="tests.UserLoginTests" time="0.936">
+    <properties>
+      <property name="allure.parameter" value="arg0"/>
+      <property name="value" value="с некорректным email и зарегистрированным паролем"/>
+      <property name="allure.parameter" value="arg1"/>
+      <property name="value" value="augustus_hy_lowe@autotests.user"/>
+      <property name="allure.parameter" value="arg2"/>
+      <property name="value" value="j5H*@WL3z!26IS!"/>
+      <property name="allure.parameter" value="arg3"/>
+      <property name="value" value="Login was unsuccessful. Please correct the errors and try again. No customer account found"/>
+      <property name="name" value="tearDown"/>
+      <property name="allure.fixture" value="tear_down"/>
+      <property name="event" value="start"/>
+      <property name="uuid" value="38cf927a-28b3-4b6f-ae4d-9cae6077270f"/>
+      <property name="allure.fixture" value="tear_down"/>
+      <property name="event" value="stop"/>
+      <property name="uuid" value="38cf927a-28b3-4b6f-ae4d-9cae6077270f"/>
+    </properties>
+  </testcase>
+  <testcase name="Пользователь с некорректным email и некорректным паролем не может быть авторизован." classname="tests.UserLoginTests" time="0.945">
+    <properties>
+      <property name="allure.parameter" value="arg0"/>
+      <property name="value" value="с некорректным email и некорректным паролем"/>
+      <property name="allure.parameter" value="arg1"/>
+      <property name="value" value="augustus_hy_lowe@autotests.user"/>
+      <property name="allure.parameter" value="arg2"/>
+      <property name="value" value="36wS^$FWd129"/>
+      <property name="allure.parameter" value="arg3"/>
+      <property name="value" value="Login was unsuccessful. Please correct the errors and try again. No customer account found"/>
+      <property name="name" value="tearDown"/>
+      <property name="allure.fixture" value="tear_down"/>
+      <property name="event" value="start"/>
+      <property name="uuid" value="70cbb200-96ab-4b83-bb21-432ae5ff4983"/>
+      <property name="allure.fixture" value="tear_down"/>
+      <property name="event" value="stop"/>
+      <property name="uuid" value="70cbb200-96ab-4b83-bb21-432ae5ff4983"/>
+    </properties>
+  </testcase>
+  <testcase name="Пользователь без email и зарегистрированным паролем не может быть авторизован." classname="tests.UserLoginTests" time="0.89">
+    <properties>
+      <property name="allure.parameter" value="arg0"/>
+      <property name="value" value="без email и зарегистрированным паролем"/>
+      <property name="allure.parameter" value="arg1"/>
+      <property name="value" value="ALLURE_REPORT_ENTRY_BLANK_PREFIX__"/>
+      <property name="allure.parameter" value="arg2"/>
+      <property name="value" value="j5H*@WL3z!26IS!"/>
+      <property name="allure.parameter" value="arg3"/>
+      <property name="value" value="Login was unsuccessful. Please correct the errors and try again. No customer account found"/>
+      <property name="name" value="tearDown"/>
+      <property name="allure.fixture" value="tear_down"/>
+      <property name="event" value="start"/>
+      <property name="uuid" value="06056eaa-f48b-4581-8e4d-d6ff4f6c07fd"/>
+      <property name="allure.fixture" value="tear_down"/>
+      <property name="event" value="stop"/>
+      <property name="uuid" value="06056eaa-f48b-4581-8e4d-d6ff4f6c07fd"/>
+    </properties>
+  </testcase>
+  <testcase name="Пользователь с зарегистрированным email и без пароля не может быть авторизован." classname="tests.UserLoginTests" time="0.862">
+    <properties>
+      <property name="allure.parameter" value="arg0"/>
+      <property name="value" value="с зарегистрированным email и без пароля"/>
+      <property name="allure.parameter" value="arg1"/>
+      <property name="value" value="ismael_rhoda_booke@autotests.user"/>
+      <property name="allure.parameter" value="arg2"/>
+      <property name="value" value="ALLURE_REPORT_ENTRY_BLANK_PREFIX__"/>
+      <property name="allure.parameter" value="arg3"/>
+      <property name="value" value="Login was unsuccessful. Please correct the errors and try again. The credentials provided are incorrect"/>
+      <property name="name" value="tearDown"/>
+      <property name="allure.fixture" value="tear_down"/>
+      <property name="event" value="start"/>
+      <property name="uuid" value="b6487452-9027-4d3f-ac97-e9fb4349419b"/>
+      <property name="allure.fixture" value="tear_down"/>
+      <property name="event" value="stop"/>
+      <property name="uuid" value="b6487452-9027-4d3f-ac97-e9fb4349419b"/>
+    </properties>
+  </testcase>
+  <testcase name="Пользователь без email и пароля не может быть авторизован." classname="tests.UserLoginTests" time="0.934">
+    <properties>
+      <property name="allure.parameter" value="arg0"/>
+      <property name="value" value="без email и пароля"/>
+      <property name="allure.parameter" value="arg1"/>
+      <property name="value" value="ismael_rhoda_booke@autotests.user"/>
+      <property name="allure.parameter" value="arg2"/>
+      <property name="value" value="36wS^$FWd129"/>
+      <property name="allure.parameter" value="arg3"/>
+      <property name="value" value="Login was unsuccessful. Please correct the errors and try again. The credentials provided are incorrect"/>
+      <property name="name" value="tearDown"/>
+      <property name="allure.fixture" value="tear_down"/>
+      <property name="event" value="start"/>
+      <property name="uuid" value="7788e2f8-5ddb-4b8f-b4b7-6b816d141315"/>
+      <property name="allure.fixture" value="tear_down"/>
+      <property name="event" value="stop"/>
+      <property name="uuid" value="7788e2f8-5ddb-4b8f-b4b7-6b816d141315"/>
+    </properties>
+  </testcase>
+  <testcase name="Пользователь может авторизоваться в интернет магазине" classname="tests.UserLoginTests" time="4.213">
+    <properties>
+      <property name="name" value="tearDown"/>
+      <property name="allure.fixture" value="tear_down"/>
+      <property name="event" value="start"/>
+      <property name="uuid" value="7694668b-dd42-4332-931c-4288c4787035"/>
+      <property name="allure.fixture" value="tear_down"/>
+      <property name="event" value="stop"/>
+      <property name="uuid" value="7694668b-dd42-4332-931c-4288c4787035"/>
+    </properties>
+  </testcase>
+  <system-out><![CDATA[Скриншот успешно добавлен!
+Скриншот успешно добавлен!
+Скриншот успешно добавлен!
+Скриншот успешно добавлен!
+Скриншот успешно добавлен!
+Скриншот успешно добавлен!
+Скриншот успешно добавлен!
+]]></system-out>
+  <system-err><![CDATA[[Test worker] INFO api.Registration - Получен CSRF-токен. Token:qjD54NKELV5FtwS9UHJU95VAtEGnpBh8QBJQSr3hd5m4lI3NYR4P2PPxGTujWbON9CdrzF1wO4Z_YfuMc46_zCuQJ-J8Yf-3mIm-l3cPhtk1
+[Test worker] INFO api.Registration - Сессия инициализирована. Установлены Cookie: {Nop.customer=4a0c7a4e-cf34-4702-8f8a-b9ed3ebbc6e7, __RequestVerificationToken=jl9xvdRm4xlhsNYpMmtQM5_zmK8efN5kNzENJLPEWiGYcxrwPaRysnQ9XltoDEO5tBEZd-apOLjjnx1C8g64DZ6Cg8zB3O2VWi-JkgCrAic1, ARRAffinity=c95e6abd7f7ab523a947ae60cf35b0c4008e8de15e1f1bcc3bd33cb0af6e3cc3, ARRAffinitySameSite=c95e6abd7f7ab523a947ae60cf35b0c4008e8de15e1f1bcc3bd33cb0af6e3cc3}
+[Test worker] INFO api.RegistrationResponseHandler - Получен ответ на запрос регистрации пользователя со статусом: 302
+[Test worker] INFO api.RegistrationResponseHandler - Инициирована обработка ответа
+[Test worker] INFO api.RegistrationResponseHandler - Перехожу по редирект-ссылке: //registerresult/1
+[Test worker] INFO dto.RegisteredUserProvider - Пользователь успешно зарегистрирован. UserData: { User = [Gender: MALE,  FirstName: "Ismael", LastName: "Rhoda Booke", Email: "ismael_rhoda_booke@autotests.user", Password: "j5H*@WL3z!26IS!"] }
+[Test worker] INFO com.codeborne.selenide.WebDriverThreadLocalContainer - No webdriver is bound to current thread: 1 - let's create a new webdriver
+июл. 28, 2026 3:36:07 PM org.openqa.selenium.devtools.CdpVersionFinder findNearestMatch
+WARNING: Unable to find an exact match for CDP version 150, returning the closest version; found: 147; Please update to a Selenium version that supports CDP version 150
+[Test worker] INFO com.codeborne.selenide.webdriver.WebDriverFactory - Selenide 7.16.0 / Selenium 4.43.0 / chrome 150.0.7871.184 windows
+[Test worker] INFO api.Registration - Получен CSRF-токен. Token:ATIvFrJETuLN8rg40dV_PDjC2vnRgNR6pW26uZxuEMvfWYf4scyGkSMjPt_CZDm7pYjhKXsYLjBmyAoAYLObrUzSBO7QVRI_y3tirewR9iY1
+[Test worker] INFO api.Registration - Сессия инициализирована. Установлены Cookie: {Nop.customer=17b66d88-6f84-4281-b5da-633f6b7f74a1, __RequestVerificationToken=Q1VeSnjBEWSrGJMp_PCG6IgozrowkhWl1BBgSRO2zYpVq6BtKvWxG4vUPK-9wIl0sD6DHDQcWiOt-EFUwfBNxXlZaTYmasAqAfK5L7OVByA1, ARRAffinity=c95e6abd7f7ab523a947ae60cf35b0c4008e8de15e1f1bcc3bd33cb0af6e3cc3, ARRAffinitySameSite=c95e6abd7f7ab523a947ae60cf35b0c4008e8de15e1f1bcc3bd33cb0af6e3cc3}
+[Test worker] INFO api.RegistrationResponseHandler - Получен ответ на запрос регистрации пользователя со статусом: 302
+[Test worker] INFO api.RegistrationResponseHandler - Инициирована обработка ответа
+[Test worker] INFO api.RegistrationResponseHandler - Перехожу по редирект-ссылке: //registerresult/1
+[Test worker] INFO dto.RegisteredUserProvider - Пользователь успешно зарегистрирован. UserData: { User = [Gender: MALE,  FirstName: "Shad", LastName: "Ilene West", Email: "shad_ilene_west@autotests.user", Password: "*%77Ps3rn7b!g#SeF8"] }
+[Test worker] INFO utils.Attachments - Test User Data:{
+	{ RegisteredUser = [Gender: null, FirstName: "Shad", LastName: "Ilene West", Email: "shad_ilene_west@autotests.user", Password: "*%77Ps3rn7b!g#SeF8", Cookies: "{Nop.customer=17b66d88-6f84-4281-b5da-633f6b7f74a1, ARRAffinity=c95e6abd7f7ab523a947ae60cf35b0c4008e8de15e1f1bcc3bd33cb0af6e3cc3, ARRAffinitySameSite=c95e6abd7f7ab523a947ae60cf35b0c4008e8de15e1f1bcc3bd33cb0af6e3cc3}", Response Headers: "null", Registration result: "Your registration completed"] }
+}
+]]></system-err>
+</testsuite>

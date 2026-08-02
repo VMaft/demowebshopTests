@@ -1,0 +1,292 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="Проверки регистрации пользователей на сайте" tests="10" skipped="0" failures="0" errors="0" timestamp="2026-07-28T11:36:18.373Z" hostname="VADIMIRUSHKA" time="14.99">
+  <properties>
+    <property name="name" value="beforeAll"/>
+    <property name="allure.fixture" value="prepare"/>
+    <property name="event" value="start"/>
+    <property name="uuid" value="2eac88a1-f1e0-4ab7-b80b-c2191749d1c4"/>
+    <property name="allure.fixture" value="prepare"/>
+    <property name="event" value="stop"/>
+    <property name="uuid" value="2eac88a1-f1e0-4ab7-b80b-c2191749d1c4"/>
+  </properties>
+  <testcase name="Пользователь может пройти регистрацию на сайте" classname="tests.UserRegistrationTests" time="3.414">
+    <properties>
+      <property name="name" value="setUp"/>
+      <property name="allure.fixture" value="prepare"/>
+      <property name="event" value="start"/>
+      <property name="uuid" value="864afae4-3274-4668-8999-4495c882dc6f"/>
+      <property name="allure.fixture" value="prepare"/>
+      <property name="event" value="stop"/>
+      <property name="uuid" value="864afae4-3274-4668-8999-4495c882dc6f"/>
+      <property name="name" value="tearDown"/>
+      <property name="allure.fixture" value="tear_down"/>
+      <property name="event" value="start"/>
+      <property name="uuid" value="d0c1ae66-4966-4dbb-a7a1-f8a1f7ff9c6a"/>
+      <property name="allure.fixture" value="tear_down"/>
+      <property name="event" value="stop"/>
+      <property name="uuid" value="d0c1ae66-4966-4dbb-a7a1-f8a1f7ff9c6a"/>
+    </properties>
+  </testcase>
+  <testcase name="1. Пользователь без Имени не может быть зарегистрирован." classname="tests.UserRegistrationTests" time="0.982">
+    <properties>
+      <property name="name" value="setUp"/>
+      <property name="allure.fixture" value="prepare"/>
+      <property name="event" value="start"/>
+      <property name="uuid" value="456700de-9867-43dc-8b2a-75fbaadff01b"/>
+      <property name="allure.fixture" value="prepare"/>
+      <property name="event" value="stop"/>
+      <property name="uuid" value="456700de-9867-43dc-8b2a-75fbaadff01b"/>
+      <property name="allure.parameter" value="arg0"/>
+      <property name="value" value="без Имени"/>
+      <property name="allure.parameter" value="arg1"/>
+      <property name="value" value="First name is required."/>
+      <property name="allure.parameter" value="arg2"/>
+      <property name="value" value="{ User = [Gender: MALE,  FirstName: &quot;&quot;, LastName: &quot;Kromkich&quot;, Email: &quot;kromkich@mail.tst&quot;, Password: &quot;simplePass@123!&quot;] }"/>
+      <property name="name" value="tearDown"/>
+      <property name="allure.fixture" value="tear_down"/>
+      <property name="event" value="start"/>
+      <property name="uuid" value="1839413e-72c0-4562-9e0f-ca36bdcaa480"/>
+      <property name="allure.fixture" value="tear_down"/>
+      <property name="event" value="stop"/>
+      <property name="uuid" value="1839413e-72c0-4562-9e0f-ca36bdcaa480"/>
+    </properties>
+  </testcase>
+  <testcase name="2. Пользователь без Фамилии не может быть зарегистрирован." classname="tests.UserRegistrationTests" time="0.979">
+    <properties>
+      <property name="name" value="setUp"/>
+      <property name="allure.fixture" value="prepare"/>
+      <property name="event" value="start"/>
+      <property name="uuid" value="e6f821a3-4fa7-4ff9-8acc-506b118b2776"/>
+      <property name="allure.fixture" value="prepare"/>
+      <property name="event" value="stop"/>
+      <property name="uuid" value="e6f821a3-4fa7-4ff9-8acc-506b118b2776"/>
+      <property name="allure.parameter" value="arg0"/>
+      <property name="value" value="без Фамилии"/>
+      <property name="allure.parameter" value="arg1"/>
+      <property name="value" value="Last name is required."/>
+      <property name="allure.parameter" value="arg2"/>
+      <property name="value" value="{ User = [Gender: MALE,  FirstName: &quot;Alex&quot;, LastName: &quot;&quot;, Email: &quot;kromkich@mail.tst&quot;, Password: &quot;simplePass@123!&quot;] }"/>
+      <property name="name" value="tearDown"/>
+      <property name="allure.fixture" value="tear_down"/>
+      <property name="event" value="start"/>
+      <property name="uuid" value="2be91162-6dc8-42ec-aab1-b94d4d170155"/>
+      <property name="allure.fixture" value="tear_down"/>
+      <property name="event" value="stop"/>
+      <property name="uuid" value="2be91162-6dc8-42ec-aab1-b94d4d170155"/>
+    </properties>
+  </testcase>
+  <testcase name="3. Пользователь без Email не может быть зарегистрирован." classname="tests.UserRegistrationTests" time="1.013">
+    <properties>
+      <property name="name" value="setUp"/>
+      <property name="allure.fixture" value="prepare"/>
+      <property name="event" value="start"/>
+      <property name="uuid" value="5e327d21-3f73-4655-b051-3c17a195ef5a"/>
+      <property name="allure.fixture" value="prepare"/>
+      <property name="event" value="stop"/>
+      <property name="uuid" value="5e327d21-3f73-4655-b051-3c17a195ef5a"/>
+      <property name="allure.parameter" value="arg0"/>
+      <property name="value" value="без Email"/>
+      <property name="allure.parameter" value="arg1"/>
+      <property name="value" value="Email is required."/>
+      <property name="allure.parameter" value="arg2"/>
+      <property name="value" value="{ User = [Gender: MALE,  FirstName: &quot;Alex&quot;, LastName: &quot;Kromkich&quot;, Email: &quot;&quot;, Password: &quot;simplePass@123!&quot;] }"/>
+      <property name="name" value="tearDown"/>
+      <property name="allure.fixture" value="tear_down"/>
+      <property name="event" value="start"/>
+      <property name="uuid" value="92e40970-adb8-4a3d-893b-80b980cc197e"/>
+      <property name="allure.fixture" value="tear_down"/>
+      <property name="event" value="stop"/>
+      <property name="uuid" value="92e40970-adb8-4a3d-893b-80b980cc197e"/>
+    </properties>
+  </testcase>
+  <testcase name="4. Пользователь с невалидным Email не может быть зарегистрирован." classname="tests.UserRegistrationTests" time="1.036">
+    <properties>
+      <property name="name" value="setUp"/>
+      <property name="allure.fixture" value="prepare"/>
+      <property name="event" value="start"/>
+      <property name="uuid" value="00777cfd-db63-43fa-8b2f-b04497e83614"/>
+      <property name="allure.fixture" value="prepare"/>
+      <property name="event" value="stop"/>
+      <property name="uuid" value="00777cfd-db63-43fa-8b2f-b04497e83614"/>
+      <property name="allure.parameter" value="arg0"/>
+      <property name="value" value="с невалидным Email"/>
+      <property name="allure.parameter" value="arg1"/>
+      <property name="value" value="Wrong email"/>
+      <property name="allure.parameter" value="arg2"/>
+      <property name="value" value="{ User = [Gender: MALE,  FirstName: &quot;Alex&quot;, LastName: &quot;Kromkich&quot;, Email: &quot;email_with_invalid@domain&quot;, Password: &quot;simplePass@123!&quot;] }"/>
+      <property name="name" value="tearDown"/>
+      <property name="allure.fixture" value="tear_down"/>
+      <property name="event" value="start"/>
+      <property name="uuid" value="d837bf25-e10b-46ee-ab27-e51573b4c55b"/>
+      <property name="allure.fixture" value="tear_down"/>
+      <property name="event" value="stop"/>
+      <property name="uuid" value="d837bf25-e10b-46ee-ab27-e51573b4c55b"/>
+    </properties>
+  </testcase>
+  <testcase name="5. Пользователь без Пароля не может быть зарегистрирован." classname="tests.UserRegistrationTests" time="0.886">
+    <properties>
+      <property name="name" value="setUp"/>
+      <property name="allure.fixture" value="prepare"/>
+      <property name="event" value="start"/>
+      <property name="uuid" value="ea411f20-9560-458b-8658-166ec3f0bcd0"/>
+      <property name="allure.fixture" value="prepare"/>
+      <property name="event" value="stop"/>
+      <property name="uuid" value="ea411f20-9560-458b-8658-166ec3f0bcd0"/>
+      <property name="allure.parameter" value="arg0"/>
+      <property name="value" value="без Пароля"/>
+      <property name="allure.parameter" value="arg1"/>
+      <property name="value" value="Password is required."/>
+      <property name="allure.parameter" value="arg2"/>
+      <property name="value" value="{ User = [Gender: MALE,  FirstName: &quot;Alex&quot;, LastName: &quot;Kromkich&quot;, Email: &quot;kromkich@mail.tst&quot;, Password: &quot;&quot;] }"/>
+      <property name="name" value="tearDown"/>
+      <property name="allure.fixture" value="tear_down"/>
+      <property name="event" value="start"/>
+      <property name="uuid" value="0a7c60cf-c1f2-40ca-abb0-070980bfb595"/>
+      <property name="allure.fixture" value="tear_down"/>
+      <property name="event" value="stop"/>
+      <property name="uuid" value="0a7c60cf-c1f2-40ca-abb0-070980bfb595"/>
+    </properties>
+  </testcase>
+  <testcase name="6. Пользователь с невалидным паролем не может быть зарегистрирован." classname="tests.UserRegistrationTests" time="1.049">
+    <properties>
+      <property name="name" value="setUp"/>
+      <property name="allure.fixture" value="prepare"/>
+      <property name="event" value="start"/>
+      <property name="uuid" value="c4166354-334d-4d3b-adbe-14798aa11038"/>
+      <property name="allure.fixture" value="prepare"/>
+      <property name="event" value="stop"/>
+      <property name="uuid" value="c4166354-334d-4d3b-adbe-14798aa11038"/>
+      <property name="allure.parameter" value="arg0"/>
+      <property name="value" value="с невалидным паролем"/>
+      <property name="allure.parameter" value="arg1"/>
+      <property name="value" value="The password should have at least 6 characters."/>
+      <property name="allure.parameter" value="arg2"/>
+      <property name="value" value="{ User = [Gender: MALE,  FirstName: &quot;Alex&quot;, LastName: &quot;Kromkich&quot;, Email: &quot;kromkich@mail.tst&quot;, Password: &quot;1&quot;] }"/>
+      <property name="name" value="tearDown"/>
+      <property name="allure.fixture" value="tear_down"/>
+      <property name="event" value="start"/>
+      <property name="uuid" value="eb4c3387-fd51-4431-8b1d-ac9a5aa8724a"/>
+      <property name="allure.fixture" value="tear_down"/>
+      <property name="event" value="stop"/>
+      <property name="uuid" value="eb4c3387-fd51-4431-8b1d-ac9a5aa8724a"/>
+    </properties>
+  </testcase>
+  <testcase name="Проверка обязательных полей формы регистрации пользователей" classname="tests.UserRegistrationTests" time="0.967">
+    <properties>
+      <property name="name" value="setUp"/>
+      <property name="allure.fixture" value="prepare"/>
+      <property name="event" value="start"/>
+      <property name="uuid" value="85997a74-f733-442c-a554-6d11b41506d5"/>
+      <property name="allure.fixture" value="prepare"/>
+      <property name="event" value="stop"/>
+      <property name="uuid" value="85997a74-f733-442c-a554-6d11b41506d5"/>
+      <property name="name" value="tearDown"/>
+      <property name="allure.fixture" value="tear_down"/>
+      <property name="event" value="start"/>
+      <property name="uuid" value="4d88cd3a-27d4-46ad-ae2a-6bcd2a9d0f5b"/>
+      <property name="allure.fixture" value="tear_down"/>
+      <property name="event" value="stop"/>
+      <property name="uuid" value="4d88cd3a-27d4-46ad-ae2a-6bcd2a9d0f5b"/>
+    </properties>
+  </testcase>
+  <testcase name="Нельзя зарегистрировать пользователя с чужим email" classname="tests.UserRegistrationTests" time="3.358">
+    <properties>
+      <property name="name" value="setUp"/>
+      <property name="allure.fixture" value="prepare"/>
+      <property name="event" value="start"/>
+      <property name="uuid" value="58503831-49e2-4791-a8ca-8bd3540961bc"/>
+      <property name="allure.fixture" value="prepare"/>
+      <property name="event" value="stop"/>
+      <property name="uuid" value="58503831-49e2-4791-a8ca-8bd3540961bc"/>
+      <property name="name" value="tearDown"/>
+      <property name="allure.fixture" value="tear_down"/>
+      <property name="event" value="start"/>
+      <property name="uuid" value="44bcde88-ce6b-447e-bc63-db641a2f76eb"/>
+      <property name="allure.fixture" value="tear_down"/>
+      <property name="event" value="stop"/>
+      <property name="uuid" value="44bcde88-ce6b-447e-bc63-db641a2f76eb"/>
+    </properties>
+  </testcase>
+  <testcase name="Пользователь не может быть зарегистрирован без подтверждения пароля" classname="tests.UserRegistrationTests" time="1.258">
+    <properties>
+      <property name="name" value="setUp"/>
+      <property name="allure.fixture" value="prepare"/>
+      <property name="event" value="start"/>
+      <property name="uuid" value="d7a87634-972d-4ba1-8752-46e875b68dbb"/>
+      <property name="allure.fixture" value="prepare"/>
+      <property name="event" value="stop"/>
+      <property name="uuid" value="d7a87634-972d-4ba1-8752-46e875b68dbb"/>
+      <property name="name" value="tearDown"/>
+      <property name="allure.fixture" value="tear_down"/>
+      <property name="event" value="start"/>
+      <property name="uuid" value="f01b9a41-970d-429e-bc7d-0432fe9242d2"/>
+      <property name="allure.fixture" value="tear_down"/>
+      <property name="event" value="stop"/>
+      <property name="uuid" value="f01b9a41-970d-429e-bc7d-0432fe9242d2"/>
+    </properties>
+  </testcase>
+  <system-out><![CDATA[Скриншот успешно добавлен!
+Скриншот успешно добавлен!
+Скриншот успешно добавлен!
+Скриншот успешно добавлен!
+Скриншот успешно добавлен!
+Скриншот успешно добавлен!
+Скриншот успешно добавлен!
+Скриншот успешно добавлен!
+Скриншот успешно добавлен!
+Скриншот успешно добавлен!
+]]></system-out>
+  <system-err><![CDATA[[Test worker] INFO utils.Attachments - Test User Data:{
+	{ User = [Gender: MALE,  FirstName: "Elton", LastName: "Emile Eaton", Email: "elton_emile_eaton@autotests.user", Password: "R^!$DRdu$262"] }
+}
+июл. 28, 2026 3:36:21 PM org.junit.jupiter.engine.descriptor.JupiterTestDescriptor lambda$getTags$1
+WARNING: Configuration error: invalid tag syntax in @Tag("UI tests") declaration on [void tests.UserRegistrationTests.userCanNotBeRegisteredWithoutRequiredData(java.lang.String,java.lang.String,dto.users.User)]. Tag will be ignored.
+июл. 28, 2026 3:36:21 PM org.junit.jupiter.engine.descriptor.JupiterTestDescriptor lambda$getTags$1
+WARNING: Configuration error: invalid tag syntax in @Tag("Negative tests") declaration on [void tests.UserRegistrationTests.userCanNotBeRegisteredWithoutRequiredData(java.lang.String,java.lang.String,dto.users.User)]. Tag will be ignored.
+[Test worker] INFO pages.UserRegistrationPage - Не передан аргумент для поля 'FirstName'. Получено: {'FirstName':}
+Добавление значения в поле FirstName пропущено.
+июл. 28, 2026 3:36:22 PM org.junit.jupiter.engine.descriptor.JupiterTestDescriptor lambda$getTags$1
+WARNING: Configuration error: invalid tag syntax in @Tag("UI tests") declaration on [void tests.UserRegistrationTests.userCanNotBeRegisteredWithoutRequiredData(java.lang.String,java.lang.String,dto.users.User)]. Tag will be ignored.
+июл. 28, 2026 3:36:22 PM org.junit.jupiter.engine.descriptor.JupiterTestDescriptor lambda$getTags$1
+WARNING: Configuration error: invalid tag syntax in @Tag("Negative tests") declaration on [void tests.UserRegistrationTests.userCanNotBeRegisteredWithoutRequiredData(java.lang.String,java.lang.String,dto.users.User)]. Tag will be ignored.
+[Test worker] INFO pages.UserRegistrationPage - Не передан аргумент для поля 'LastName'. Получено: {'LastName':}
+Добавление значения в поле LastName пропущено.
+июл. 28, 2026 3:36:23 PM org.junit.jupiter.engine.descriptor.JupiterTestDescriptor lambda$getTags$1
+WARNING: Configuration error: invalid tag syntax in @Tag("UI tests") declaration on [void tests.UserRegistrationTests.userCanNotBeRegisteredWithoutRequiredData(java.lang.String,java.lang.String,dto.users.User)]. Tag will be ignored.
+июл. 28, 2026 3:36:23 PM org.junit.jupiter.engine.descriptor.JupiterTestDescriptor lambda$getTags$1
+WARNING: Configuration error: invalid tag syntax in @Tag("Negative tests") declaration on [void tests.UserRegistrationTests.userCanNotBeRegisteredWithoutRequiredData(java.lang.String,java.lang.String,dto.users.User)]. Tag will be ignored.
+[Test worker] INFO pages.UserRegistrationPage - Не передан аргумент для поля 'Email'. Получено: {'Email':}
+Добавление значения в поле Email пропущено.
+июл. 28, 2026 3:36:24 PM org.junit.jupiter.engine.descriptor.JupiterTestDescriptor lambda$getTags$1
+WARNING: Configuration error: invalid tag syntax in @Tag("UI tests") declaration on [void tests.UserRegistrationTests.userCanNotBeRegisteredWithoutRequiredData(java.lang.String,java.lang.String,dto.users.User)]. Tag will be ignored.
+июл. 28, 2026 3:36:24 PM org.junit.jupiter.engine.descriptor.JupiterTestDescriptor lambda$getTags$1
+WARNING: Configuration error: invalid tag syntax in @Tag("Negative tests") declaration on [void tests.UserRegistrationTests.userCanNotBeRegisteredWithoutRequiredData(java.lang.String,java.lang.String,dto.users.User)]. Tag will be ignored.
+июл. 28, 2026 3:36:25 PM org.junit.jupiter.engine.descriptor.JupiterTestDescriptor lambda$getTags$1
+WARNING: Configuration error: invalid tag syntax in @Tag("UI tests") declaration on [void tests.UserRegistrationTests.userCanNotBeRegisteredWithoutRequiredData(java.lang.String,java.lang.String,dto.users.User)]. Tag will be ignored.
+июл. 28, 2026 3:36:25 PM org.junit.jupiter.engine.descriptor.JupiterTestDescriptor lambda$getTags$1
+WARNING: Configuration error: invalid tag syntax in @Tag("Negative tests") declaration on [void tests.UserRegistrationTests.userCanNotBeRegisteredWithoutRequiredData(java.lang.String,java.lang.String,dto.users.User)]. Tag will be ignored.
+[Test worker] INFO pages.UserRegistrationPage - Не передан аргумент для поля 'Password'. Получено: {'Password':}
+Добавление значения в поле Password пропущено.
+[Test worker] INFO pages.UserRegistrationPage - Не передан аргумент для поля 'ConfirmPassword'. Получено: {'ConfirmPassword':}
+Добавление значения в поле ConfirmPassword пропущено.
+июл. 28, 2026 3:36:26 PM org.junit.jupiter.engine.descriptor.JupiterTestDescriptor lambda$getTags$1
+WARNING: Configuration error: invalid tag syntax in @Tag("UI tests") declaration on [void tests.UserRegistrationTests.userCanNotBeRegisteredWithoutRequiredData(java.lang.String,java.lang.String,dto.users.User)]. Tag will be ignored.
+июл. 28, 2026 3:36:26 PM org.junit.jupiter.engine.descriptor.JupiterTestDescriptor lambda$getTags$1
+WARNING: Configuration error: invalid tag syntax in @Tag("Negative tests") declaration on [void tests.UserRegistrationTests.userCanNotBeRegisteredWithoutRequiredData(java.lang.String,java.lang.String,dto.users.User)]. Tag will be ignored.
+[Test worker] INFO utils.Attachments - Test User Data:{
+	{ User = [Gender: MALE,  FirstName: "Alex", LastName: "Kromkich", Email: "kromkich@mail.tst", Password: "simplePass@123!"] }
+}
+[Test worker] INFO api.Registration - Получен CSRF-токен. Token:My3lt48L2HKuTtXRiMGxQfOQV1EQyPlPvLu_efj80SjhX3g49wtvI3LY_Vm3QyJHvRppxMp8dhYVLS7b1EMcu0VACpPvdNDlijukLi4p58g1
+[Test worker] INFO api.Registration - Сессия инициализирована. Установлены Cookie: {Nop.customer=a0c4b949-a3ab-4285-831d-46191505eb25, __RequestVerificationToken=1HWXxrtv_OQMGWbkB6we_D64tNbcuG7UidWSP5BV2s9HI6UeHkHnpXSWF7UFWk2kGdPChmhz4d51ms6Zv0hT21_WULQwMRqwJs1pfxdBKHs1, ARRAffinity=c95e6abd7f7ab523a947ae60cf35b0c4008e8de15e1f1bcc3bd33cb0af6e3cc3, ARRAffinitySameSite=c95e6abd7f7ab523a947ae60cf35b0c4008e8de15e1f1bcc3bd33cb0af6e3cc3}
+[Test worker] INFO api.RegistrationResponseHandler - Получен ответ на запрос регистрации пользователя со статусом: 302
+[Test worker] INFO api.RegistrationResponseHandler - Инициирована обработка ответа
+[Test worker] INFO api.RegistrationResponseHandler - Перехожу по редирект-ссылке: //registerresult/1
+[Test worker] INFO dto.RegisteredUserProvider - Пользователь успешно зарегистрирован. UserData: { User = [Gender: MALE,  FirstName: "Archie", LastName: "Anita Bath", Email: "archie_anita_bath@autotests.user", Password: "sN3fc^oTkhei1&I"] }
+[Test worker] INFO utils.Attachments - Test User Data:{
+	{ User = [Gender: MALE,  FirstName: "Hank", LastName: "Lisa Honda", Email: "archie_anita_bath@autotests.user", Password: "WFezpmd8$!73n^2%@1"] }
+}
+[Test worker] INFO utils.Attachments - Test User Data:{
+	{ User = [Gender: MALE,  FirstName: "Alex", LastName: "Kromkich", Email: "kromkich@mail.tst", Password: "simplePass@123!"] }
+}
+]]></system-err>
+</testsuite>

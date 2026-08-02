@@ -1,0 +1,1 @@
+{"uuid":"a734081b-e362-4ba7-bffc-83e8e287696b","name":"Проверки регистрации пользователей на сайте","children":["7fcaebad-c7b4-4d4f-aad7-0ebb3c47337a"],"befores":[{"name":"beforeAll","status":"passed","stage":"finished","steps":[],"attachments":[],"parameters":[],"start":1784805290330,"stop":1784805290351}],"afters":[],"start":1784805290296,"stop":1784805300745}
