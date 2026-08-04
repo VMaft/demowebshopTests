@@ -69,7 +69,8 @@ Allure-отчёт превращается в интерактивный сце�
 
 
 ### 4. Подробный и понятный Allure-отчет:
-![img.png](img.png)
+<img width="2044" height="1151" alt="image" src="https://github.com/user-attachments/assets/8c5aa6bc-881f-44b0-abcb-caa2d0d3dfda" />
+
 
 Живой пример отчета собранный в Github Pages: https://vmaft.github.io/demowebshopTests/
 
