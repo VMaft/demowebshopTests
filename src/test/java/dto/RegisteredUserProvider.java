@@ -5,6 +5,7 @@ import api.RegistrationResponseHandler;
 import dto.users.RegisteredUser;
 import dto.users.User;
 import io.restassured.response.Response;
+import org.junit.jupiter.api.Test;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
@@ -15,7 +16,7 @@ public class RegisteredUserProvider {
     private final Registration registration = new Registration();
     private final RegistrationResponseHandler registrationHandler = new RegistrationResponseHandler(registration);
 
-    private RegisteredUser.Builder registerUser(User user) {
+    private RegisteredUser registerUser(User user) {
         // Отправляем POST-запрос на создание пользователя
         Response postResponse = registration.sendRegisterUserRequest(user);
 
@@ -26,22 +27,22 @@ public class RegisteredUserProvider {
         assertThat(registrationHandler.isRegistrationSuccessful(redirectedResponse)).isTrue();
         log.info("Пользователь успешно зарегистрирован. UserData: {}", user);
 
-        return RegisteredUser.Builder.with()
-                .firstName(user.getFirstName())
-                .lastName(user.getLastName())
-                .email(user.getEmail())
-                .password(user.getPassword())
-                .cookies(redirectedResponse.getCookies())
-                .headers(redirectedResponse.getHeaders())
-                .registrationResult(registrationResultMessage);
+        return new RegisteredUser(
+                user.getFirstName(),
+                user.getLastName(),
+                user.getEmail(),
+                user.getPassword(),
+                user.getGender(),
+                redirectedResponse.getCookies(),
+                redirectedResponse.getHeaders(),
+                registrationResultMessage);
     }
 
     public RegisteredUser getRegisterRandomUser() {
-        return registerUser(RandomUserProvider.getRandomUser()).build();
+        return registerUser(RandomUserProvider.getRandomUser());
     }
 
-
     public RegisteredUser getRegisterUser(User user){
-        return registerUser(user).build();
+        return registerUser(user);
     }
 }

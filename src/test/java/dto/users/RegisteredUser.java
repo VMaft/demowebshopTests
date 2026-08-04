@@ -10,13 +10,6 @@ public class RegisteredUser extends User {
     private final Headers headers;
     private final String registrationResult;
 
-    public RegisteredUser(Builder builder){
-        super(builder);
-        this.cookies = builder.cookies;
-        this.headers = builder.headers;
-        this.registrationResult = builder.registrationResult;
-    }
-
     public RegisteredUser(
             String firstName,
             String lastName,
@@ -28,6 +21,24 @@ public class RegisteredUser extends User {
             String registrationResult
     ) {
         super(firstName, lastName, email, password, gender);
+
+        if (firstName == null || firstName.trim().isEmpty()
+                || lastName == null || lastName.trim().isEmpty()
+                || email == null || email.trim().isEmpty()
+                || password == null || password.trim().isEmpty()
+                || gender == null) {
+            throw new IllegalArgumentException(
+                    String.format("""
+                                    Невозможно зарегистрировать пользователя без обязательных данных. User {" +
+                                    firstName: %s
+                                    lastName: %s
+                                    email: %s
+                                    gender: %s
+                                    password: %s
+                                    """,
+                            firstName, lastName, email, gender, password)
+            );
+        }
         this.cookies = cookies;
         this.headers = headers;
         this.registrationResult = registrationResult;
@@ -56,59 +67,5 @@ public class RegisteredUser extends User {
                 "\", Response Headers: \"" + headers +
                 "\", Registration result: \"" + registrationResult +
                 "\"] }";
-    }
-
-    public static class Builder extends User.Builder {
-        private Map<String, String> cookies;
-        private Headers headers;
-        private String registrationResult;
-
-        public static Builder with(){
-            return new Builder();
-        }
-
-        public Builder firstName(String firstName) {
-            super.firstName = firstName;
-            return this;
-        }
-
-        public Builder lastName(String lastName) {
-            super.lastName = lastName;
-            return this;
-        }
-
-        public Builder email(String email) {
-            super.email = email;
-            return this;
-        }
-
-        public Builder password(String password) {
-            super.password = password;
-            return this;
-        }
-
-        public Builder gender(Gender gender) {
-            super.gender = gender;
-            return this;
-        }
-
-        public Builder cookies(Map<String, String> cookies) {
-            this.cookies = cookies;
-            return this;
-        }
-
-        public Builder headers(Headers responseHeaders) {
-            this.headers = headers;
-            return this;
-        }
-
-        public Builder registrationResult(String registrationResult) {
-            this.registrationResult = registrationResult;
-            return this;
-        }
-
-        public RegisteredUser build(){
-            return new RegisteredUser(this);
-        }
     }
 }

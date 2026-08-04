@@ -70,6 +70,7 @@ public class Registration {
                 .formParam("Email", user.getEmail())
                 .formParam("Password", user.getPassword())
                 .formParam("ConfirmPassword", user.getPassword())
+                .formParam("Gender", user.getGender().getApiValue())
                 .formParam("register-button", "Register")
                 .when()
                 .post(REGISTER_ENDPOINT)
