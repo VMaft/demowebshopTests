@@ -1,0 +1,1 @@
+{"total":2,"items":[{"uid":"80fd353bb108a2b4350cca54c0b666da","name":"Проверки регистрации пользователей на сайте","statistic":{"failed":0,"broken":0,"skipped":0,"passed":10,"unknown":0,"total":10}},{"uid":"a84a82890526f47e90ccd18f02263297","name":"Форма авторизации","statistic":{"failed":0,"broken":0,"skipped":0,"passed":7,"unknown":0,"total":7}}]}
