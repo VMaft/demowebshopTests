@@ -27,13 +27,13 @@ public class UserLoginTests extends BaseTest {
     void registeredUserCanLoginToTheWebShop() {
         step("Получаем данные зарегистрированного пользователя");
         RegisteredUser registeredUser = new RegisteredUserProvider().getRegisterRandomUser();
-        step("Сохраняем пользователя в параметры теста");
         Attachments.saveTestUserDataToParameters(registeredUser);
 
         step("Открываем страницу авторизации", page::open);
         step("Проверяем что открыта нужная страница", page::shouldBeValid);
         step("Вводим данные пользователя в форму авторизации", () -> {
             page.setUserEmailAndPassword(registeredUser);
+            Attachments.addScreenshot();
         });
         step("Нажимаем кнопку авторизации", page::clickLoginButton);
         step("Проверяем что пользователь авторизовался успешно:", () -> {
@@ -50,7 +50,7 @@ public class UserLoginTests extends BaseTest {
     @Feature("Негативные проверки авторизации пользователей")
     @ParameterizedTest(name = "Пользователь {0} не может быть авторизован.")
     @MethodSource("tests.data.sources.UserAuthorizationTestsDataProvider#invalidUserAuthorizationDataAndExpectedErrorMessages")
-    @DisplayName("Авторизация")
+    @DisplayName("Проверки авторизации.")
     void invalidUserCanNotLogIn(String caseName, String email, String password, String expectedErrorText) {
         step("Сохраняем параметры теста");
         Attachments.attachLoginNegativeTestsParameters(caseName, email, password, expectedErrorText);
@@ -64,4 +64,6 @@ public class UserLoginTests extends BaseTest {
             page.shouldContainErrorText(expectedErrorText);
         });
     }
+
+
 }
