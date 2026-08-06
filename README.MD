@@ -87,11 +87,11 @@ src/test/java/
 │   └── DemoWebShopConfiguration.java     # Настройки BaseURI, портов и таймаутов
 │
 ├── dto/                        # Модели данных и провайдеры
-│   ├── enums/                  # Перечисления (роли, статусы и т.д.)
+│   ├── enums/                  # Перечисления (гендеров пользователей)
 │   ├── users/                  # Классы моделей пользователей (RegisteredUser и др.)
-│   ├── DefaultUserProvider.java      # Провайдер стандартных тестовых данных
+│   ├── DefaultUserProvider.java      # Провайдер данных дефолтного пользователя
 │   ├── RandomUserProvider.java       # Генератор случайных пользователей
-│   └── RegisteredUserProvider.java   # Провайдер зарегистрированных пользователей
+│   └── RegisteredUserProvider.java   # Провайдер зарегистрированных пользователей (на основе случайных данных)
 │
 ├── pages/                      # Page Object Model (для UI или гибридных тестов)
 │   ├── components/             # Переиспользуемые компоненты страниц

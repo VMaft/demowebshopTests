@@ -2,6 +2,9 @@ package pages;
 
 import com.codeborne.selenide.*;
 import config.DemoWebShopConfiguration;
+import dto.RandomUserProvider;
+import dto.RegisteredUserProvider;
+import dto.users.RegisteredUser;
 import dto.users.User;
 import pages.components.AuthorizedUserComponents;
 import pages.components.UserProfileSelectors;
